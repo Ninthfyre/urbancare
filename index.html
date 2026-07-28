@@ -707,7 +707,7 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" placeholder="Tell us about the issue or service you need."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">Send Request</button>
+          <button type="button" class="btn btn-primary">Send Request</button>
           <p id="formMessage" style="margin-top: 14px; color: var(--success); font-weight: 700;"></p>
         </form>
       </div>
@@ -730,6 +730,37 @@
   </footer>
 
   <script>
+    function sendData() {
+
+    const data = {
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        service: document.getElementById("service").value,
+        message: document.getElementById("message").value
+    };
+
+    fetch("https://script.google.com/macros/s/AKfycbzikUwfCaB-PXHyXxFPPKRQaKmix2aNPBIKcNAOUBVXmXGsd7buWkBJIx-AVlGO5rqS/exec", {
+        method: "POST",
+        body: new URLSearchParams(data),
+        redirect: "follow"
+    })
+    .then(res => res.text())
+    .then(res => {
+
+        alert("Request Sent Successfully!");
+
+        document.getElementById("name").value="";
+        document.getElementById("phone").value="";
+        document.getElementById("service").selectedIndex=0;
+        document.getElementById("message").value="";
+
+    })
+    .catch(err=>{
+        console.log(err);
+        alert("Something went wrong.");
+    });
+
+}
     const faqItems = document.querySelectorAll('.faq-item');
     faqItems.forEach((item) => {
       item.querySelector('.faq-question').addEventListener('click', () => {
